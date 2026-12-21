@@ -14,6 +14,8 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <!-- Live Animated Cosmic Starfield Canvas -->
+  <canvas id="space-bg-canvas" aria-hidden="true"></canvas>
   <!-- Confetti Canvas -->
   <canvas id="confetti-canvas" aria-hidden="true"></canvas>
 
@@ -93,152 +95,184 @@
 
     <!-- MAIN CONTENT -->
     <main class="main-stage">
-      <!-- HOME SCREEN -->
+      <!-- HOME SCREEN — MODERN BENTO SPACE ARCADE -->
       <section id="screen-home" class="screen screen-home active">
-        <div class="home-hero">
-          <div class="hero-copy">
-            <span class="school-pill" id="home-school-pill">🏫 SD Negeri 172/III Pesisir Bukit</span>
-            <h1>🚀 Misi Berhitung di Luar Angkasa!</h1>
-            <p>Pilih tingkat kesulitan, lalu bantu astronot menyelesaikan misi matematika di papan interaktif.</p>
-          </div>
-          <div class="difficulty-panel">
-            <div class="diff-label">Pilih Tingkat Kesulitan:</div>
-            <div class="diff-buttons" id="home-level-switcher">
-              <button class="diff-btn active" data-level="easy">
-                <span class="diff-dot easy"></span>
-                <div>
-                  <strong>Mudah</strong>
-                  <small>Kelas 1–2 (+, −)</small>
+        <div class="bento-home">
+          <!-- LEFT COLUMN: MISSION CONTROL HERO -->
+          <aside class="mission-panel">
+            <div class="mission-top">
+              <div class="school-pill" id="home-school-pill">🏫 SD Negeri 172/III Pesisir Bukit</div>
+
+              <!-- 3D Space Scene: Orbiting Planet + Floating Astronaut -->
+              <div class="hero-art hero-art-3d" aria-hidden="true">
+                <div class="scene-3d">
+                  <div class="planet-3d-wrap">
+                    <div class="planet-3d-sphere"></div>
+                    <div class="planet-3d-ring">
+                      <div class="orbit-moon-3d"></div>
+                    </div>
+                  </div>
+                  <div class="astro-3d-wrap">
+                    <svg viewBox="0 0 130 130" fill="none" class="astro-svg-3d">
+                      <defs>
+                        <linearGradient id="visorGrad" x1="0" y1="0" x2="1" y2="1">
+                          <stop offset="0%" stop-color="#38BDF8" />
+                          <stop offset="100%" stop-color="#1E3A8A" />
+                        </linearGradient>
+                      </defs>
+                      <rect x="28" y="54" width="24" height="36" rx="8" fill="#CBD5E1" stroke="#64748B" stroke-width="2.5" />
+                      <rect x="42" y="50" width="38" height="44" rx="16" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2.5" />
+                      <rect x="51" y="62" width="20" height="14" rx="4" fill="#0F172A" />
+                      <circle cx="57" cy="69" r="2.5" fill="#FACC15" />
+                      <circle cx="65" cy="69" r="2.5" fill="#38BDF8" />
+                      <path d="M44 62 Q28 56 26 42" stroke="#F8FAFC" stroke-width="11" stroke-linecap="round" />
+                      <path d="M78 62 Q94 54 100 44" stroke="#F8FAFC" stroke-width="11" stroke-linecap="round" />
+                      <path d="M52 92 L46 112" stroke="#E2E8F0" stroke-width="11" stroke-linecap="round" />
+                      <path d="M70 92 L78 110" stroke="#E2E8F0" stroke-width="11" stroke-linecap="round" />
+                      <circle cx="61" cy="32" r="24" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="3" />
+                      <rect x="45" y="19" width="32" height="22" rx="11" fill="url(#visorGrad)" stroke="#FACC15" stroke-width="2.5" />
+                      <path d="M52 25 Q58 22 64 25" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" opacity="0.75" />
+                    </svg>
+                  </div>
+                  <span class="math-chip-3d chip-plus">+</span>
+                  <span class="math-chip-3d chip-mul">×</span>
+                  <span class="math-chip-3d chip-div">÷</span>
+                </div>
+              </div>
+
+              <div class="hero-copy">
+                <h1>Taman Hitung <span>Angkasa</span></h1>
+                <p>Pilih level misi lalu sentuh arena permainan di sebelah kanan untuk mulai!</p>
+              </div>
+            </div>
+
+            <div class="difficulty-panel">
+              <div class="diff-label">⚡ TINGKAT KESULITAN MISI</div>
+              <div class="diff-buttons" id="home-level-switcher">
+                <button class="diff-btn active" data-level="easy">
+                  <span class="diff-dot easy"></span>
+                  <div class="diff-info">
+                    <strong>Mudah</strong>
+                    <small>Kelas 1–2 (+, −)</small>
+                  </div>
+                  <span class="diff-check">✓</span>
+                </button>
+                <button class="diff-btn" data-level="medium">
+                  <span class="diff-dot medium"></span>
+                  <div class="diff-info">
+                    <strong>Sedang</strong>
+                    <small>Kelas 3–4 (+, −, ×)</small>
+                  </div>
+                  <span class="diff-check">✓</span>
+                </button>
+                <button class="diff-btn" data-level="hard">
+                  <span class="diff-dot hard"></span>
+                  <div class="diff-info">
+                    <strong>Sulit</strong>
+                    <small>Kelas 5–6 (+, −, ×, ÷)</small>
+                  </div>
+                  <span class="diff-check">✓</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="mission-footer">
+              <span class="pid-ready-tag">● PID 16:9 Ready</span>
+              <span class="credit-badge" id="home-credit-badge">Create by : Yoyi febra</span>
+            </div>
+          </aside>
+
+          <!-- RIGHT COLUMN: MODERN ARCADE BENTO GRID -->
+          <div class="arcade-panel">
+            <!-- FEATURED SPOTLIGHT: DUEL 2 TIM -->
+            <button class="game-card card-duel" data-game="duel">
+              <div class="duel-glow-left" aria-hidden="true"></div>
+              <div class="duel-glow-right" aria-hidden="true"></div>
+              <div class="card-icon-wrap duel-emblem">
+                <span class="duel-r">🚀</span>
+                <span class="duel-vs-mini">VS</span>
+                <span class="duel-b">🛸</span>
+              </div>
+              <div class="card-body">
+                <div class="card-kicker">⚔️ MODE SPESIAL 2 PEMAIN PID • 4 ARENA</div>
+                <h2>Duel 2 Tim — Merah vs Biru</h2>
+                <p>Layar belah dua multi-touch! Dua murid adu cepat berhitung langsung di papan PID sampai 10 poin!</p>
+              </div>
+              <div class="card-cta duel-cta">Mulai Duel →</div>
+            </button>
+
+            <!-- 2x2 SOLO MISSIONS -->
+            <div class="solo-grid">
+              <button class="game-card card-chain" data-game="chain">
+                <div class="card-top-row">
+                  <div class="card-icon-wrap">
+                    <span class="emoji-icon">🐍</span>
+                  </div>
+                  <span class="card-badge">4 Bentuk Jalur</span>
+                </div>
+                <div class="card-body">
+                  <h2>Rantai Hitung</h2>
+                  <p>Ular Kosmik, Kereta Roket, Orbit Galaksi &amp; Jembatan Meteor!</p>
+                </div>
+                <div class="card-bottom-row">
+                  <span class="card-meta">🎯 Self-Check Finish</span>
+                  <span class="card-arrow">Main →</span>
                 </div>
               </button>
-              <button class="diff-btn" data-level="medium">
-                <span class="diff-dot medium"></span>
-                <div>
-                  <strong>Sedang</strong>
-                  <small>Kelas 3–4 (+, −, ×)</small>
+
+              <button class="game-card card-maze" data-game="maze">
+                <div class="card-top-row">
+                  <div class="card-icon-wrap">
+                    <span class="emoji-icon">👨‍🚀</span>
+                  </div>
+                  <span class="card-badge">4 Misi Galaksi</span>
+                </div>
+                <div class="card-body">
+                  <h2>Labirin Hitung</h2>
+                  <p>Pandu astronot melewati jalur bintang menuju planet tujuan!</p>
+                </div>
+                <div class="card-bottom-row">
+                  <span class="card-meta">🪐 Bulan, Mars, Nebula</span>
+                  <span class="card-arrow">Main →</span>
                 </div>
               </button>
-              <button class="diff-btn" data-level="hard">
-                <span class="diff-dot hard"></span>
-                <div>
-                  <strong>Sulit</strong>
-                  <small>Kelas 5–6 (+, −, ×, ÷)</small>
+
+              <button class="game-card card-balance" data-game="balance">
+                <div class="card-top-row">
+                  <div class="card-icon-wrap">
+                    <span class="emoji-icon">⚖️</span>
+                  </div>
+                  <span class="card-badge">4 Neraca SVG</span>
+                </div>
+                <div class="card-body">
+                  <h2>Timbangan Ajaib</h2>
+                  <p>Pilih batu meteor angka agar timbangan gravitasi seimbang!</p>
+                </div>
+                <div class="card-bottom-row">
+                  <span class="card-meta">☄️ Logika &amp; Aljabar</span>
+                  <span class="card-arrow">Main →</span>
+                </div>
+              </button>
+
+              <button class="game-card card-balloon" data-game="balloon">
+                <div class="card-top-row">
+                  <div class="card-icon-wrap">
+                    <span class="emoji-icon">🎈</span>
+                  </div>
+                  <span class="card-badge">4 Tema Langit</span>
+                </div>
+                <div class="card-body">
+                  <h2>Letuskan Balon</h2>
+                  <p>Sentuh balon planet, meteor &amp; UFO dengan jawaban yang tepat!</p>
+                </div>
+                <div class="card-bottom-row">
+                  <span class="card-meta">💥 Suara Letusan Real</span>
+                  <span class="card-arrow">Main →</span>
                 </div>
               </button>
             </div>
           </div>
         </div>
-
-        <div class="game-cards-grid">
-          <button class="game-card card-chain" data-game="chain">
-            <div class="card-badge">Populer</div>
-            <div class="card-icon-wrap">
-              <svg viewBox="0 0 80 80" fill="none">
-                <rect x="6" y="12" width="22" height="22" rx="6" fill="#0F766E" />
-                <text x="17" y="28" text-anchor="middle" fill="#fff" font-size="14" font-weight="800">2</text>
-                <path d="M30 23 H48" stroke="#0F766E" stroke-width="4" stroke-linecap="round" />
-                <path d="M44 18 L50 23 L44 28" stroke="#0F766E" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
-                <circle cx="62" cy="23" r="11" fill="#FEF3C7" stroke="#F59E0B" stroke-width="3.5" />
-                <path d="M62 36 V48" stroke="#0F766E" stroke-width="4" stroke-linecap="round" />
-                <path d="M57 44 L62 50 L67 44" stroke="#0F766E" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
-                <circle cx="62" cy="62" r="11" fill="#DCFCE7" stroke="#16A34A" stroke-width="3.5" />
-                <text x="62" y="67" text-anchor="middle" fill="#15803D" font-size="11" font-weight="800">33</text>
-                <text x="39" y="16" text-anchor="middle" fill="#0F766E" font-size="11" font-weight="800">+5</text>
-              </svg>
-            </div>
-            <div class="card-body">
-              <h2>Rantai Hitung</h2>
-              <p>Ikuti jalur orbit planet dari Launch hingga Planet Finish!</p>
-            </div>
-            <div class="card-cta">Main Sekarang →</div>
-          </button>
-
-          <button class="game-card card-maze" data-game="maze">
-            <div class="card-badge">Petualangan</div>
-            <div class="card-icon-wrap">
-              <svg viewBox="0 0 80 80" fill="none">
-                <rect x="8" y="8" width="64" height="64" rx="14" fill="#EFF6FF" stroke="#3B82F6" stroke-width="3.5" />
-                <rect x="14" y="14" width="16" height="16" rx="5" fill="#22C55E" />
-                <rect x="32" y="14" width="16" height="16" rx="5" fill="#DBEAFE" />
-                <rect x="32" y="32" width="16" height="16" rx="5" fill="#93C5FD" />
-                <rect x="50" y="32" width="16" height="16" rx="5" fill="#DBEAFE" />
-                <rect x="50" y="50" width="16" height="16" rx="5" fill="#F59E0B" />
-                <text x="22" y="26" text-anchor="middle" font-size="12">🚀</text>
-                <text x="58" y="62" text-anchor="middle" font-size="12">🏆</text>
-              </svg>
-            </div>
-            <div class="card-body">
-              <h2>Labirin Hitung</h2>
-              <p>Pandu astronot melewati jalur bintang menuju planet tujuan!</p>
-            </div>
-            <div class="card-cta">Main Sekarang →</div>
-          </button>
-
-          <button class="game-card card-balance" data-game="balance">
-            <div class="card-badge">Logika</div>
-            <div class="card-icon-wrap">
-              <svg viewBox="0 0 80 80" fill="none">
-                <path d="M40 16 V62" stroke="#7C3AED" stroke-width="5" stroke-linecap="round" />
-                <path d="M24 62 H56" stroke="#7C3AED" stroke-width="6" stroke-linecap="round" />
-                <path d="M16 28 L64 28" stroke="#A855F7" stroke-width="5" stroke-linecap="round" />
-                <rect x="10" y="30" width="22" height="16" rx="5" fill="#EDE9FE" stroke="#7C3AED" stroke-width="2.5" />
-                <rect x="48" y="30" width="22" height="16" rx="5" fill="#FEF3C7" stroke="#D97706" stroke-width="2.5" />
-                <text x="21" y="42" text-anchor="middle" fill="#5B21B6" font-size="11" font-weight="800">6+?</text>
-                <text x="59" y="42" text-anchor="middle" fill="#B45309" font-size="11" font-weight="800">14</text>
-              </svg>
-            </div>
-            <div class="card-body">
-              <h2>Timbangan Ajaib</h2>
-              <p>Pilih batu meteor angka yang tepat agar gravitasi seimbang!</p>
-            </div>
-            <div class="card-cta">Main Sekarang →</div>
-          </button>
-
-          <button class="game-card card-balloon" data-game="balloon">
-            <div class="card-badge">Cepat Tanggap</div>
-            <div class="card-icon-wrap">
-              <svg viewBox="0 0 80 80" fill="none">
-                <ellipse cx="28" cy="32" rx="14" ry="17" fill="#FB7185" />
-                <path d="M28 49 Q26 58 30 66" stroke="#9F1239" stroke-width="2.5" fill="none" />
-                <text x="28" y="37" text-anchor="middle" fill="#fff" font-size="13" font-weight="800">15</text>
-                <ellipse cx="53" cy="26" rx="13" ry="16" fill="#38BDF8" />
-                <path d="M53 42 Q55 52 51 60" stroke="#0369A1" stroke-width="2.5" fill="none" />
-                <text x="53" y="31" text-anchor="middle" fill="#fff" font-size="13" font-weight="800">12</text>
-                <ellipse cx="44" cy="48" rx="12" ry="14" fill="#FBBF24" />
-                <text x="44" y="53" text-anchor="middle" fill="#78350F" font-size="12" font-weight="800">18</text>
-              </svg>
-            </div>
-            <div class="card-body">
-              <h2>Letuskan Balon</h2>
-              <p>Sentuh balon angkasa dengan jawaban benar sebelum melayang jauh!</p>
-            </div>
-            <div class="card-cta">Main Sekarang →</div>
-          </button>
-
-          <button class="game-card card-duel" data-game="duel">
-            <div class="card-badge">⚔️ 2 Pemain PID</div>
-            <div class="card-icon-wrap">
-              <svg viewBox="0 0 80 80" fill="none">
-                <rect x="6" y="14" width="30" height="52" rx="10" fill="#7F1D1D" stroke="#FB7185" stroke-width="3" />
-                <rect x="44" y="14" width="30" height="52" rx="10" fill="#0C4A6E" stroke="#38BDF8" stroke-width="3" />
-                <text x="21" y="47" text-anchor="middle" font-size="22">🚀</text>
-                <text x="59" y="47" text-anchor="middle" font-size="22">🛸</text>
-                <circle cx="40" cy="40" r="11" fill="#FACC15" stroke="#0F172A" stroke-width="3" />
-                <text x="40" y="44" text-anchor="middle" fill="#0F172A" font-size="10" font-weight="900">VS</text>
-              </svg>
-            </div>
-            <div class="card-body">
-              <h2>Duel 2 Tim (Merah vs Biru)</h2>
-              <p>Adu cepat berhitung berdua langsung di papan PID! Siapa duluan capai 10 poin jadi juara!</p>
-            </div>
-            <div class="card-cta">Mulai Duel →</div>
-          </button>
-        </div>
-
-        <footer class="home-footer">
-          <span>Media Pembelajaran Interaktif PID — Matematika SD</span>
-          <span class="credit-badge" id="home-credit-badge">Create by : Yoyi febra</span>
-        </footer>
       </section>
 
       <!-- GAME 1: RANTAI HITUNG -->
@@ -410,7 +444,7 @@
           <div class="duel-race-board">
             <div class="race-lanes">
               <div class="race-lane lane-red">
-                <div class="lane-label">TIM MERAH</div>
+                <div class="lane-label" id="duel-lane-label-red">TIM MERAH</div>
                 <div class="lane-track">
                   <div class="lane-progress" id="duel-progress-red" style="width: 0%;"></div>
                   <div class="lane-racer" id="duel-racer-red" style="left: 0%;">🚀</div>
@@ -419,7 +453,7 @@
                 <div class="lane-score" id="duel-score-red">0 / 10</div>
               </div>
               <div class="race-lane lane-blue">
-                <div class="lane-label">TIM BIRU</div>
+                <div class="lane-label" id="duel-lane-label-blue">TIM BIRU</div>
                 <div class="lane-track">
                   <div class="lane-progress" id="duel-progress-blue" style="width: 0%;"></div>
                   <div class="lane-racer" id="duel-racer-blue" style="left: 0%;">🛸</div>
@@ -428,7 +462,10 @@
                 <div class="lane-score" id="duel-score-blue">0 / 10</div>
               </div>
             </div>
-            <button id="btn-duel-new" class="btn-soft">🔄 Duel Baru</button>
+            <div class="duel-top-actions">
+              <button id="btn-duel-teams" class="btn-soft btn-amber">✏️ Nama Tim</button>
+              <button id="btn-duel-new" class="btn-soft">🔄 Duel Baru</button>
+            </div>
           </div>
 
           <div class="duel-arena">
@@ -477,14 +514,24 @@
   <div id="settings-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="settings-title">
     <div class="modal-card settings-card">
       <div class="settings-header">
-        <h2 id="settings-title">⚙️ Pengaturan Sekolah</h2>
+        <h2 id="settings-title">⚙️ Pengaturan Sekolah &amp; Tim</h2>
         <button id="btn-settings-close" class="btn-close-x" aria-label="Tutup">✕</button>
       </div>
       <div class="settings-form">
         <label class="field-group">
-          <span>Nama Sekolah (SD)</span>
+          <span>🏫 Nama Sekolah (SD)</span>
           <input type="text" id="input-school-name" placeholder="Contoh: SD Negeri 172/III Pesisir Bukit" maxlength="80" />
         </label>
+        <div class="field-row-2">
+          <label class="field-group">
+            <span>🚀 Nama Tim Kiri (Merah)</span>
+            <input type="text" id="input-team-red" placeholder="Contoh: TIM MERAH" maxlength="20" />
+          </label>
+          <label class="field-group">
+            <span>🛸 Nama Tim Kanan (Biru)</span>
+            <input type="text" id="input-team-blue" placeholder="Contoh: TIM BIRU" maxlength="20" />
+          </label>
+        </div>
       </div>
       <div class="modal-actions settings-actions">
         <button id="btn-settings-reset" class="btn-secondary">↩️ Reset Default</button>

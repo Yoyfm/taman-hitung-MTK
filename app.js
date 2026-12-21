@@ -8,9 +8,11 @@
 
   // ---------- GLOBAL STATE ----------
   const state = {
-    currentScreen: "home", // home | chain | maze | balance | balloon
+    currentScreen: "home", // home | chain | maze | balance | balloon | duel
     level: "easy",         // easy | medium | hard
     activeCleanup: null,
+    teamRedName: "TIM MERAH",
+    teamBlueName: "TIM BIRU",
   };
 
   const LEVEL_LABELS = {
@@ -1554,13 +1556,14 @@
 
         if (scores[team] >= TARGET_SCORE) {
           finished = true;
-          const winnerName = team === "red" ? `${currentTheme.redIcon} TIM MERAH JUARA!` : `${currentTheme.blueIcon} TIM BIRU JUARA!`;
+          const winnerLabel = team === "red" ? state.teamRedName : state.teamBlueName;
+          const winnerName = team === "red" ? `${currentTheme.redIcon} ${winnerLabel} JUARA!` : `${currentTheme.blueIcon} ${winnerLabel} JUARA!`;
           setTimeout(() => {
             showResultModal({
               stars: 3,
               title: winnerName,
-              message: `Pertandingan seru! ${team === "red" ? "Tim Merah" : "Tim Biru"} duluan mencapai ${TARGET_SCORE} poin!`,
-              scoreText: `Skor Akhir — Merah: ${scores.red} • Biru: ${scores.blue}`,
+              message: `Pertandingan seru! ${winnerLabel} duluan mencapai ${TARGET_SCORE} poin!`,
+              scoreText: `Skor Akhir — ${state.teamRedName}: ${scores.red} • ${state.teamBlueName}: ${scores.blue}`,
             });
           }, 380);
           return;
@@ -1598,8 +1601,7 @@
       $("duel-racer-blue").textContent = currentTheme.blueIcon;
       $("duel-goal-red").textContent = currentTheme.goal;
       $("duel-goal-blue").textContent = currentTheme.goal;
-      $("duel-badge-red").textContent = `${currentTheme.redIcon} TIM MERAH`;
-      $("duel-badge-blue").textContent = `${currentTheme.blueIcon} TIM BIRU`;
+      syncDuelTeamLabels();
       $("duel-fb-red").textContent = "Siap bertanding!";
       $("duel-fb-blue").textContent = "Siap bertanding!";
       $("duel-side-red").classList.remove("locked");
@@ -1612,12 +1614,25 @@
       nextQuestion("blue");
     }
 
+    function syncDuelTeamLabels() {
+      const rIcon = currentTheme ? currentTheme.redIcon : "🚀";
+      const bIcon = currentTheme ? currentTheme.blueIcon : "🛸";
+      const lblRed = $("duel-lane-label-red");
+      const lblBlue = $("duel-lane-label-blue");
+      const badgeRed = $("duel-badge-red");
+      const badgeBlue = $("duel-badge-blue");
+      if (lblRed) lblRed.textContent = state.teamRedName;
+      if (lblBlue) lblBlue.textContent = state.teamBlueName;
+      if (badgeRed) badgeRed.textContent = `${rIcon} ${state.teamRedName}`;
+      if (badgeBlue) badgeBlue.textContent = `${bIcon} ${state.teamBlueName}`;
+    }
+
     $("btn-duel-new").addEventListener("click", () => {
       SoundFX.tap();
       start();
     });
 
-    return { start };
+    return { start, syncDuelTeamLabels };
   })();
 
   // ---------- EVENT WIRING ----------
@@ -1722,46 +1737,66 @@
     showToast("Taman Hitung Interaktif berhasil dipasang! 🏫");
   });
 
-  // ---------- SETTINGS (CUSTOM SCHOOL NAME ONLY) ----------
+  // ---------- SETTINGS (CUSTOM SCHOOL NAME & TEAM NAMES) ----------
   const DEFAULT_SCHOOL = "SD Negeri 172/III Pesisir Bukit";
+  const DEFAULT_TEAM_RED = "TIM MERAH";
+  const DEFAULT_TEAM_BLUE = "TIM BIRU";
   const STORAGE_KEY_SCHOOL = "taman_hitung_school_name";
+  const STORAGE_KEY_TEAM_RED = "taman_hitung_team_red";
+  const STORAGE_KEY_TEAM_BLUE = "taman_hitung_team_blue";
 
   const topbarSchool = $("topbar-school");
   const homeSchoolPill = $("home-school-pill");
   const settingsModal = $("settings-modal");
   const btnSettings = $("btn-settings");
+  const btnDuelTeams = $("btn-duel-teams");
   const btnSettingsClose = $("btn-settings-close");
   const btnSettingsSave = $("btn-settings-save");
   const btnSettingsReset = $("btn-settings-reset");
   const inputSchoolName = $("input-school-name");
+  const inputTeamRed = $("input-team-red");
+  const inputTeamBlue = $("input-team-blue");
 
   function loadSchoolSettings() {
     let school = DEFAULT_SCHOOL;
+    let red = DEFAULT_TEAM_RED;
+    let blue = DEFAULT_TEAM_BLUE;
     try {
       school = localStorage.getItem(STORAGE_KEY_SCHOOL) || DEFAULT_SCHOOL;
+      red = localStorage.getItem(STORAGE_KEY_TEAM_RED) || DEFAULT_TEAM_RED;
+      blue = localStorage.getItem(STORAGE_KEY_TEAM_BLUE) || DEFAULT_TEAM_BLUE;
     } catch (_) {}
-    applySchoolSettings(school);
+    applySchoolSettings(school, red, blue);
   }
 
-  function applySchoolSettings(school) {
+  function applySchoolSettings(school, red, blue) {
     const cleanSchool = (school || "").trim() || DEFAULT_SCHOOL;
+    state.teamRedName = (red || "").trim() || DEFAULT_TEAM_RED;
+    state.teamBlueName = (blue || "").trim() || DEFAULT_TEAM_BLUE;
     if (topbarSchool) topbarSchool.textContent = cleanSchool;
     if (homeSchoolPill) homeSchoolPill.textContent = `🏫 ${cleanSchool}`;
     document.title = `Taman Hitung Interaktif — ${cleanSchool}`;
+    DuelGame.syncDuelTeamLabels();
   }
 
-  function openSettings() {
+  function openSettings(focusTeam = false) {
     SoundFX.tap();
     inputSchoolName.value = (topbarSchool && topbarSchool.textContent) || DEFAULT_SCHOOL;
+    if (inputTeamRed) inputTeamRed.value = state.teamRedName;
+    if (inputTeamBlue) inputTeamBlue.value = state.teamBlueName;
     settingsModal.classList.remove("hidden");
-    setTimeout(() => inputSchoolName.focus(), 60);
+    setTimeout(() => {
+      if (focusTeam && inputTeamRed) inputTeamRed.focus();
+      else inputSchoolName.focus();
+    }, 60);
   }
 
   function closeSettings() {
     settingsModal.classList.add("hidden");
   }
 
-  if (btnSettings) btnSettings.addEventListener("click", openSettings);
+  if (btnSettings) btnSettings.addEventListener("click", () => openSettings(false));
+  if (btnDuelTeams) btnDuelTeams.addEventListener("click", () => openSettings(true));
   if (btnSettingsClose) btnSettingsClose.addEventListener("click", () => { SoundFX.tap(); closeSettings(); });
   if (settingsModal) {
     settingsModal.addEventListener("click", (e) => {
@@ -1772,25 +1807,142 @@
     btnSettingsSave.addEventListener("click", () => {
       SoundFX.correct();
       const school = inputSchoolName.value.trim() || DEFAULT_SCHOOL;
+      const red = (inputTeamRed && inputTeamRed.value.trim()) || DEFAULT_TEAM_RED;
+      const blue = (inputTeamBlue && inputTeamBlue.value.trim()) || DEFAULT_TEAM_BLUE;
       try {
         localStorage.setItem(STORAGE_KEY_SCHOOL, school);
+        localStorage.setItem(STORAGE_KEY_TEAM_RED, red);
+        localStorage.setItem(STORAGE_KEY_TEAM_BLUE, blue);
       } catch (_) {}
-      applySchoolSettings(school);
+      applySchoolSettings(school, red, blue);
       closeSettings();
-      showToast("Nama sekolah berhasil disimpan! ✅");
+      showToast("Pengaturan sekolah & nama tim berhasil disimpan! ✅");
     });
   }
   if (btnSettingsReset) {
     btnSettingsReset.addEventListener("click", () => {
       SoundFX.tap();
       inputSchoolName.value = DEFAULT_SCHOOL;
+      if (inputTeamRed) inputTeamRed.value = DEFAULT_TEAM_RED;
+      if (inputTeamBlue) inputTeamBlue.value = DEFAULT_TEAM_BLUE;
       try {
         localStorage.removeItem(STORAGE_KEY_SCHOOL);
+        localStorage.removeItem(STORAGE_KEY_TEAM_RED);
+        localStorage.removeItem(STORAGE_KEY_TEAM_BLUE);
       } catch (_) {}
-      applySchoolSettings(DEFAULT_SCHOOL);
-      showToast("Nama sekolah dikembalikan ke default.");
+      applySchoolSettings(DEFAULT_SCHOOL, DEFAULT_TEAM_RED, DEFAULT_TEAM_BLUE);
+      showToast("Dikembalikan ke pengaturan awal.");
     });
   }
+
+  // ---------- 3D INTERACTIVE CARD TILT ----------
+  document.querySelectorAll(".game-card").forEach((card) => {
+    card.addEventListener("pointermove", (e) => {
+      const rect = card.getBoundingClientRect();
+      const px = (e.clientX - rect.left) / rect.width;
+      const py = (e.clientY - rect.top) / rect.height;
+      const rx = (0.5 - py) * 11;
+      const ry = (px - 0.5) * 12;
+      card.style.setProperty("--gx", `${Math.round(px * 100)}%`);
+      card.style.setProperty("--gy", `${Math.round(py * 100)}%`);
+      card.style.transform = `rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-5px)`;
+    });
+    card.addEventListener("pointerleave", () => {
+      card.style.transform = "";
+    });
+  });
+
+  // ---------- LIVE 3D DEPTH COSMIC STARFIELD BACKGROUND ----------
+  (() => {
+    const canvas = $("space-bg-canvas");
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    let w = 0;
+    let h = 0;
+    let cx = 0;
+    let cy = 0;
+    let stars = [];
+    let shooter = null;
+
+    function makeStar(randomZ = true) {
+      return {
+        x: (Math.random() - 0.5) * w * 1.6,
+        y: (Math.random() - 0.5) * h * 1.6,
+        z: randomZ ? Math.random() * 900 + 80 : 980,
+        gold: Math.random() < 0.45,
+      };
+    }
+
+    function resize() {
+      w = canvas.width = window.innerWidth;
+      h = canvas.height = window.innerHeight;
+      cx = w / 2;
+      cy = h / 2;
+      const count = Math.min(115, Math.max(60, Math.floor((w * h) / 13500)));
+      stars = Array.from({ length: count }, () => makeStar(true));
+    }
+
+    function spawnShooter() {
+      shooter = {
+        x: Math.random() * w * 0.75 + w * 0.1,
+        y: Math.random() * h * 0.35,
+        vx: 7 + Math.random() * 4,
+        vy: 3.5 + Math.random() * 2.5,
+        life: 1,
+      };
+    }
+
+    function draw() {
+      ctx.clearRect(0, 0, w, h);
+      const focal = 420;
+      for (let i = 0; i < stars.length; i++) {
+        const s = stars[i];
+        s.z -= 1.45;
+        if (s.z <= 20) {
+          stars[i] = makeStar(false);
+          continue;
+        }
+        const sx = cx + (s.x / s.z) * focal;
+        const sy = cy + (s.y / s.z) * focal;
+        if (sx < -20 || sx > w + 20 || sy < -20 || sy > h + 20) {
+          stars[i] = makeStar(false);
+          continue;
+        }
+        const depth = 1 - s.z / 980;
+        const r = Math.max(0.6, depth * 2.8);
+        const alpha = Math.min(0.95, 0.2 + depth * 0.8);
+        ctx.beginPath();
+        ctx.arc(sx, sy, r, 0, Math.PI * 2);
+        ctx.fillStyle = s.gold ? `rgba(253, 224, 71, ${alpha})` : `rgba(248, 250, 252, ${alpha * 0.85})`;
+        ctx.fill();
+      }
+      if (!shooter && Math.random() < 0.005) spawnShooter();
+      if (shooter) {
+        ctx.save();
+        const grad = ctx.createLinearGradient(shooter.x, shooter.y, shooter.x - shooter.vx * 12, shooter.y - shooter.vy * 12);
+        grad.addColorStop(0, `rgba(254, 240, 138, ${shooter.life})`);
+        grad.addColorStop(1, "rgba(250, 204, 21, 0)");
+        ctx.strokeStyle = grad;
+        ctx.lineWidth = 2.4;
+        ctx.lineCap = "round";
+        ctx.beginPath();
+        ctx.moveTo(shooter.x, shooter.y);
+        ctx.lineTo(shooter.x - shooter.vx * 12, shooter.y - shooter.vy * 12);
+        ctx.stroke();
+        ctx.restore();
+
+        shooter.x += shooter.vx;
+        shooter.y += shooter.vy;
+        shooter.life -= 0.022;
+        if (shooter.life <= 0 || shooter.x > w + 100 || shooter.y > h + 100) shooter = null;
+      }
+      requestAnimationFrame(draw);
+    }
+
+    resize();
+    window.addEventListener("resize", resize);
+    requestAnimationFrame(draw);
+  })();
 
   // Initial sync
   loadSchoolSettings();
