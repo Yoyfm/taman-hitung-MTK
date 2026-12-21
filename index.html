@@ -214,6 +214,25 @@
             </div>
             <div class="card-cta">Main Sekarang →</div>
           </button>
+
+          <button class="game-card card-duel" data-game="duel">
+            <div class="card-badge">⚔️ 2 Pemain PID</div>
+            <div class="card-icon-wrap">
+              <svg viewBox="0 0 80 80" fill="none">
+                <rect x="6" y="14" width="30" height="52" rx="10" fill="#7F1D1D" stroke="#FB7185" stroke-width="3" />
+                <rect x="44" y="14" width="30" height="52" rx="10" fill="#0C4A6E" stroke="#38BDF8" stroke-width="3" />
+                <text x="21" y="47" text-anchor="middle" font-size="22">🚀</text>
+                <text x="59" y="47" text-anchor="middle" font-size="22">🛸</text>
+                <circle cx="40" cy="40" r="11" fill="#FACC15" stroke="#0F172A" stroke-width="3" />
+                <text x="40" y="44" text-anchor="middle" fill="#0F172A" font-size="10" font-weight="900">VS</text>
+              </svg>
+            </div>
+            <div class="card-body">
+              <h2>Duel 2 Tim (Merah vs Biru)</h2>
+              <p>Adu cepat berhitung berdua langsung di papan PID! Siapa duluan capai 10 poin jadi juara!</p>
+            </div>
+            <div class="card-cta">Mulai Duel →</div>
+          </button>
         </div>
 
         <footer class="home-footer">
@@ -382,6 +401,58 @@
             <div class="space-planet planet-2" aria-hidden="true">🌙</div>
             <div class="space-planet planet-3" aria-hidden="true">👨‍🚀</div>
             <div id="balloon-layer" class="balloon-layer"></div>
+          </div>
+        </div>
+      </section>
+      <!-- GAME 5: DUEL 2 TIM (SPLIT-SCREEN PID) -->
+      <section id="screen-duel" class="screen screen-game">
+        <div class="duel-layout">
+          <div class="duel-race-board">
+            <div class="race-lanes">
+              <div class="race-lane lane-red">
+                <div class="lane-label">TIM MERAH</div>
+                <div class="lane-track">
+                  <div class="lane-progress" id="duel-progress-red" style="width: 0%;"></div>
+                  <div class="lane-racer" id="duel-racer-red" style="left: 0%;">🚀</div>
+                  <div class="lane-goal" id="duel-goal-red">🌙</div>
+                </div>
+                <div class="lane-score" id="duel-score-red">0 / 10</div>
+              </div>
+              <div class="race-lane lane-blue">
+                <div class="lane-label">TIM BIRU</div>
+                <div class="lane-track">
+                  <div class="lane-progress" id="duel-progress-blue" style="width: 0%;"></div>
+                  <div class="lane-racer" id="duel-racer-blue" style="left: 0%;">🛸</div>
+                  <div class="lane-goal" id="duel-goal-blue">🌙</div>
+                </div>
+                <div class="lane-score" id="duel-score-blue">0 / 10</div>
+              </div>
+            </div>
+            <button id="btn-duel-new" class="btn-soft">🔄 Duel Baru</button>
+          </div>
+
+          <div class="duel-arena">
+            <!-- LEFT: TIM MERAH -->
+            <div class="duel-side side-red" id="duel-side-red">
+              <div class="side-header">
+                <span class="team-badge team-red-badge" id="duel-badge-red">🚀 TIM MERAH</span>
+                <span class="side-feedback" id="duel-fb-red">Siap bertanding!</span>
+              </div>
+              <div class="duel-question" id="duel-q-red">7 + 5 = ?</div>
+              <div class="duel-choices" id="duel-choices-red"></div>
+            </div>
+
+            <div class="duel-vs-divider" aria-hidden="true">VS</div>
+
+            <!-- RIGHT: TIM BIRU -->
+            <div class="duel-side side-blue" id="duel-side-blue">
+              <div class="side-header">
+                <span class="team-badge team-blue-badge" id="duel-badge-blue">🛸 TIM BIRU</span>
+                <span class="side-feedback" id="duel-fb-blue">Siap bertanding!</span>
+              </div>
+              <div class="duel-question" id="duel-q-blue">8 + 4 = ?</div>
+              <div class="duel-choices" id="duel-choices-blue"></div>
+            </div>
           </div>
         </div>
       </section>

@@ -25,6 +25,7 @@
     maze: "Labirin Hitung",
     balance: "Timbangan Ajaib",
     balloon: "Letuskan Balon",
+    duel: "Duel 2 Tim",
   };
 
   // ---------- DOM REFS ----------
@@ -262,6 +263,7 @@
     else if (state.currentScreen === "maze") MazeGame.start(state.level);
     else if (state.currentScreen === "balance") BalanceGame.start(state.level);
     else if (state.currentScreen === "balloon") BalloonGame.start(state.level);
+    else if (state.currentScreen === "duel") DuelGame.start(state.level);
   }
 
   // =========================================================
@@ -1481,6 +1483,136 @@
     }
 
     $("btn-balloon-restart").addEventListener("click", () => {
+      SoundFX.tap();
+      start();
+    });
+
+    return { start };
+  })();
+
+  // =========================================================
+  // GAME 5: DUEL 2 TIM (SPLIT-SCREEN MULTI-TOUCH PID)
+  // =========================================================
+  const DuelGame = (() => {
+    const TARGET_SCORE = 10;
+    const DUEL_THEMES = [
+      { name: "🌙 Balap Roket ke Bulan", redIcon: "🚀", blueIcon: "🛸", goal: "🌙" },
+      { name: "🌟 Lomba Astronot Bintang", redIcon: "👨‍🚀", blueIcon: "👩‍🚀", goal: "🌟" },
+      { name: "🪐 Kejar Meteor Emas", redIcon: "🔥", blueIcon: "⚡", goal: "🪐" },
+      { name: "💎 Duel Robot Galaksi", redIcon: "🤖", blueIcon: "👾", goal: "💎" },
+    ];
+
+    let scores = { red: 0, blue: 0 };
+    let eqs = { red: null, blue: null };
+    let locked = { red: false, blue: false };
+    let finished = false;
+    let lastThemeIdx = -1;
+    let currentTheme = DUEL_THEMES[0];
+
+    function updateTrack(team) {
+      const pct = Math.min(100, (scores[team] / TARGET_SCORE) * 100);
+      $(`duel-progress-${team}`).style.width = `${pct}%`;
+      $(`duel-racer-${team}`).style.left = `calc(${pct}% - ${pct > 85 ? 32 : 8}px)`;
+      $(`duel-score-${team}`).textContent = `${scores[team]} / ${TARGET_SCORE}`;
+    }
+
+    function nextQuestion(team) {
+      if (finished) return;
+      const eq = generateEquation(state.level);
+      eqs[team] = eq;
+      $(`duel-q-${team}`).textContent = eq.text;
+
+      const distractors = generateDistractors(eq.answer, 3, 1);
+      const opts = shuffle([eq.answer, ...distractors]);
+      const container = $(`duel-choices-${team}`);
+      container.innerHTML = "";
+
+      opts.forEach((val) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "duel-choice-btn";
+        btn.textContent = val;
+        btn.addEventListener("pointerdown", (e) => {
+          e.preventDefault();
+          handlePick(team, val, btn);
+        });
+        container.appendChild(btn);
+      });
+    }
+
+    function handlePick(team, val, btn) {
+      if (finished || locked[team]) return;
+      const sideEl = $(`duel-side-${team}`);
+      const fbEl = $(`duel-fb-${team}`);
+
+      if (val === eqs[team].answer) {
+        SoundFX.correct();
+        btn.classList.add("correct");
+        scores[team]++;
+        updateTrack(team);
+        fbEl.textContent = "Benar! Maju terus! ⚡";
+
+        if (scores[team] >= TARGET_SCORE) {
+          finished = true;
+          const winnerName = team === "red" ? `${currentTheme.redIcon} TIM MERAH JUARA!` : `${currentTheme.blueIcon} TIM BIRU JUARA!`;
+          setTimeout(() => {
+            showResultModal({
+              stars: 3,
+              title: winnerName,
+              message: `Pertandingan seru! ${team === "red" ? "Tim Merah" : "Tim Biru"} duluan mencapai ${TARGET_SCORE} poin!`,
+              scoreText: `Skor Akhir — Merah: ${scores.red} • Biru: ${scores.blue}`,
+            });
+          }, 380);
+          return;
+        }
+
+        locked[team] = true;
+        setTimeout(() => {
+          locked[team] = false;
+          nextQuestion(team);
+        }, 260);
+      } else {
+        SoundFX.wrong();
+        btn.classList.add("wrong");
+        fbEl.textContent = "Kurang tepat, tunggu sebentar...";
+        locked[team] = true;
+        sideEl.classList.add("locked");
+        setTimeout(() => {
+          locked[team] = false;
+          sideEl.classList.remove("locked");
+          btn.classList.remove("wrong");
+          fbEl.textContent = "Ayo coba lagi!";
+        }, 600);
+      }
+    }
+
+    function start() {
+      lastThemeIdx = pickNextIndex(lastThemeIdx, DUEL_THEMES.length);
+      currentTheme = DUEL_THEMES[lastThemeIdx];
+
+      scores = { red: 0, blue: 0 };
+      locked = { red: false, blue: false };
+      finished = false;
+
+      $("duel-racer-red").textContent = currentTheme.redIcon;
+      $("duel-racer-blue").textContent = currentTheme.blueIcon;
+      $("duel-goal-red").textContent = currentTheme.goal;
+      $("duel-goal-blue").textContent = currentTheme.goal;
+      $("duel-badge-red").textContent = `${currentTheme.redIcon} TIM MERAH`;
+      $("duel-badge-blue").textContent = `${currentTheme.blueIcon} TIM BIRU`;
+      $("duel-fb-red").textContent = "Siap bertanding!";
+      $("duel-fb-blue").textContent = "Siap bertanding!";
+      $("duel-side-red").classList.remove("locked");
+      $("duel-side-blue").classList.remove("locked");
+
+      setHud([currentTheme.name]);
+      updateTrack("red");
+      updateTrack("blue");
+      nextQuestion("red");
+      nextQuestion("blue");
+    }
+
+    $("btn-duel-new").addEventListener("click", () => {
       SoundFX.tap();
       start();
     });

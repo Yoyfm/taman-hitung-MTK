@@ -2,7 +2,7 @@
    Service Worker — Taman Hitung Interaktif (Offline PWA)
    ========================================================= */
 
-const CACHE_NAME = "taman-hitung-pid-v5";
+const CACHE_NAME = "taman-hitung-pid-v6";
 const ASSETS = [
   "./",
   "./index.html",
