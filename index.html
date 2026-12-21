@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#111827" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Taman Hitung" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <title>Taman Hitung Interaktif — SD Negeri 172/III Pesisir Bukit</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Confetti Canvas -->
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <div class="app-shell">
+    <!-- TOP BAR -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <button id="btn-home" class="btn-icon hidden" title="Kembali ke Menu Utama" aria-label="Menu Utama">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 10.5L12 3l9 7.5"></path>
+            <path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"></path>
+          </svg>
+          <span class="btn-label">Menu</span>
+        </button>
+        <div class="brand-group">
+          <div class="brand-logo" aria-hidden="true">👨‍🚀</div>
+          <div class="brand-text">
+            <div class="brand-title" id="topbar-title">Taman Hitung Interaktif</div>
+            <div class="brand-sub" id="topbar-school">SD Negeri 172/III Pesisir Bukit</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="topbar-center" id="game-hud" aria-live="polite">
+        <!-- Dynamic HUD pills when inside a game -->
+      </div>
+
+      <div class="topbar-right">
+        <div class="level-switcher hidden" id="ingame-level-switcher" role="group" aria-label="Pilih Tingkat Kesulitan">
+          <button class="lvl-chip" data-level="easy">Mudah</button>
+          <button class="lvl-chip" data-level="medium">Sedang</button>
+          <button class="lvl-chip" data-level="hard">Sulit</button>
+        </div>
+        <button id="btn-install" class="btn-icon btn-install hidden" title="Pasang Aplikasi di PID / Perangkat" aria-label="Instal Aplikasi">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          <span class="btn-label">Instal App</span>
+        </button>
+        <button id="btn-settings" class="btn-icon" title="Pengaturan Sekolah" aria-label="Pengaturan">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+        </button>
+        <button id="btn-sound" class="btn-icon" title="Suara Aktif" aria-label="Toggle Suara">
+          <svg id="icon-sound-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+          <svg id="icon-sound-off" class="hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <line x1="23" y1="9" x2="17" y2="15"></line>
+            <line x1="17" y1="9" x2="23" y2="15"></line>
+          </svg>
+        </button>
+        <button id="btn-fullscreen" class="btn-icon" title="Layar Penuh (PID)" aria-label="Layar Penuh">
+          <svg id="icon-fs-enter" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 3 21 3 21 9"></polyline>
+            <polyline points="9 21 3 21 3 15"></polyline>
+            <line x1="21" y1="3" x2="14" y2="10"></line>
+            <line x1="3" y1="21" x2="10" y2="14"></line>
+          </svg>
+          <svg id="icon-fs-exit" class="hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="4 14 10 14 10 20"></polyline>
+            <polyline points="20 10 14 10 14 4"></polyline>
+            <line x1="14" y1="10" x2="21" y2="3"></line>
+            <line x1="3" y1="21" x2="10" y2="14"></line>
+          </svg>
+          <span class="btn-label">Penuh</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-stage">
+      <!-- HOME SCREEN -->
+      <section id="screen-home" class="screen screen-home active">
+        <div class="home-hero">
+          <div class="hero-copy">
+            <span class="school-pill" id="home-school-pill">🏫 SD Negeri 172/III Pesisir Bukit</span>
+            <h1>🚀 Misi Berhitung di Luar Angkasa!</h1>
+            <p>Pilih tingkat kesulitan, lalu bantu astronot menyelesaikan misi matematika di papan interaktif.</p>
+          </div>
+          <div class="difficulty-panel">
+            <div class="diff-label">Pilih Tingkat Kesulitan:</div>
+            <div class="diff-buttons" id="home-level-switcher">
+              <button class="diff-btn active" data-level="easy">
+                <span class="diff-dot easy"></span>
+                <div>
+                  <strong>Mudah</strong>
+                  <small>Kelas 1–2 (+, −)</small>
+                </div>
+              </button>
+              <button class="diff-btn" data-level="medium">
+                <span class="diff-dot medium"></span>
+                <div>
+                  <strong>Sedang</strong>
+                  <small>Kelas 3–4 (+, −, ×)</small>
+                </div>
+              </button>
+              <button class="diff-btn" data-level="hard">
+                <span class="diff-dot hard"></span>
+                <div>
+                  <strong>Sulit</strong>
+                  <small>Kelas 5–6 (+, −, ×, ÷)</small>
+                </div>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="game-cards-grid">
+          <button class="game-card card-chain" data-game="chain">
+            <div class="card-badge">Populer</div>
+            <div class="card-icon-wrap">
+              <svg viewBox="0 0 80 80" fill="none">
+                <rect x="6" y="12" width="22" height="22" rx="6" fill="#0F766E" />
+                <text x="17" y="28" text-anchor="middle" fill="#fff" font-size="14" font-weight="800">2</text>
+                <path d="M30 23 H48" stroke="#0F766E" stroke-width="4" stroke-linecap="round" />
+                <path d="M44 18 L50 23 L44 28" stroke="#0F766E" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+                <circle cx="62" cy="23" r="11" fill="#FEF3C7" stroke="#F59E0B" stroke-width="3.5" />
+                <path d="M62 36 V48" stroke="#0F766E" stroke-width="4" stroke-linecap="round" />
+                <path d="M57 44 L62 50 L67 44" stroke="#0F766E" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+                <circle cx="62" cy="62" r="11" fill="#DCFCE7" stroke="#16A34A" stroke-width="3.5" />
+                <text x="62" y="67" text-anchor="middle" fill="#15803D" font-size="11" font-weight="800">33</text>
+                <text x="39" y="16" text-anchor="middle" fill="#0F766E" font-size="11" font-weight="800">+5</text>
+              </svg>
+            </div>
+            <div class="card-body">
+              <h2>Rantai Hitung</h2>
+              <p>Ikuti jalur orbit planet dari Launch hingga Planet Finish!</p>
+            </div>
+            <div class="card-cta">Main Sekarang →</div>
+          </button>
+
+          <button class="game-card card-maze" data-game="maze">
+            <div class="card-badge">Petualangan</div>
+            <div class="card-icon-wrap">
+              <svg viewBox="0 0 80 80" fill="none">
+                <rect x="8" y="8" width="64" height="64" rx="14" fill="#EFF6FF" stroke="#3B82F6" stroke-width="3.5" />
+                <rect x="14" y="14" width="16" height="16" rx="5" fill="#22C55E" />
+                <rect x="32" y="14" width="16" height="16" rx="5" fill="#DBEAFE" />
+                <rect x="32" y="32" width="16" height="16" rx="5" fill="#93C5FD" />
+                <rect x="50" y="32" width="16" height="16" rx="5" fill="#DBEAFE" />
+                <rect x="50" y="50" width="16" height="16" rx="5" fill="#F59E0B" />
+                <text x="22" y="26" text-anchor="middle" font-size="12">🚀</text>
+                <text x="58" y="62" text-anchor="middle" font-size="12">🏆</text>
+              </svg>
+            </div>
+            <div class="card-body">
+              <h2>Labirin Hitung</h2>
+              <p>Pandu astronot melewati jalur bintang menuju planet tujuan!</p>
+            </div>
+            <div class="card-cta">Main Sekarang →</div>
+          </button>
+
+          <button class="game-card card-balance" data-game="balance">
+            <div class="card-badge">Logika</div>
+            <div class="card-icon-wrap">
+              <svg viewBox="0 0 80 80" fill="none">
+                <path d="M40 16 V62" stroke="#7C3AED" stroke-width="5" stroke-linecap="round" />
+                <path d="M24 62 H56" stroke="#7C3AED" stroke-width="6" stroke-linecap="round" />
+                <path d="M16 28 L64 28" stroke="#A855F7" stroke-width="5" stroke-linecap="round" />
+                <rect x="10" y="30" width="22" height="16" rx="5" fill="#EDE9FE" stroke="#7C3AED" stroke-width="2.5" />
+                <rect x="48" y="30" width="22" height="16" rx="5" fill="#FEF3C7" stroke="#D97706" stroke-width="2.5" />
+                <text x="21" y="42" text-anchor="middle" fill="#5B21B6" font-size="11" font-weight="800">6+?</text>
+                <text x="59" y="42" text-anchor="middle" fill="#B45309" font-size="11" font-weight="800">14</text>
+              </svg>
+            </div>
+            <div class="card-body">
+              <h2>Timbangan Ajaib</h2>
+              <p>Pilih batu meteor angka yang tepat agar gravitasi seimbang!</p>
+            </div>
+            <div class="card-cta">Main Sekarang →</div>
+          </button>
+
+          <button class="game-card card-balloon" data-game="balloon">
+            <div class="card-badge">Cepat Tanggap</div>
+            <div class="card-icon-wrap">
+              <svg viewBox="0 0 80 80" fill="none">
+                <ellipse cx="28" cy="32" rx="14" ry="17" fill="#FB7185" />
+                <path d="M28 49 Q26 58 30 66" stroke="#9F1239" stroke-width="2.5" fill="none" />
+                <text x="28" y="37" text-anchor="middle" fill="#fff" font-size="13" font-weight="800">15</text>
+                <ellipse cx="53" cy="26" rx="13" ry="16" fill="#38BDF8" />
+                <path d="M53 42 Q55 52 51 60" stroke="#0369A1" stroke-width="2.5" fill="none" />
+                <text x="53" y="31" text-anchor="middle" fill="#fff" font-size="13" font-weight="800">12</text>
+                <ellipse cx="44" cy="48" rx="12" ry="14" fill="#FBBF24" />
+                <text x="44" y="53" text-anchor="middle" fill="#78350F" font-size="12" font-weight="800">18</text>
+              </svg>
+            </div>
+            <div class="card-body">
+              <h2>Letuskan Balon</h2>
+              <p>Sentuh balon angkasa dengan jawaban benar sebelum melayang jauh!</p>
+            </div>
+            <div class="card-cta">Main Sekarang →</div>
+          </button>
+        </div>
+
+        <footer class="home-footer">
+          <span>Media Pembelajaran Interaktif PID — Matematika SD</span>
+          <span class="credit-badge" id="home-credit-badge">Create by : Yoyi febra</span>
+        </footer>
+      </section>
+
+      <!-- GAME 1: RANTAI HITUNG -->
+      <section id="screen-chain" class="screen screen-game">
+        <div class="chain-layout">
+          <div class="chain-board-panel">
+            <div class="panel-header">
+              <div class="instruction-pill" id="chain-prompt">
+                Isi lingkaran yang berkedip sesuai panah operasi, lalu cocokkan hingga Finish!
+              </div>
+              <div class="panel-actions">
+                <button id="btn-chain-hint" class="btn-soft btn-amber">💡 Bantuan</button>
+                <button id="btn-chain-new" class="btn-soft">🔄 Soal Baru</button>
+              </div>
+            </div>
+            <div class="chain-svg-wrap" id="chain-svg-wrap">
+              <!-- Dynamic SVG Math Chain -->
+            </div>
+          </div>
+
+          <aside class="keypad-panel">
+            <div class="active-step-card" id="chain-step-card">
+              <div class="step-label">Langkah Aktif</div>
+              <div class="step-equation" id="chain-equation">2 + 5 = ?</div>
+              <div class="answer-display" id="chain-input-display">?</div>
+            </div>
+
+            <div class="numpad" id="chain-numpad" role="group" aria-label="Keypad Angka">
+              <button class="num-key" data-key="1">1</button>
+              <button class="num-key" data-key="2">2</button>
+              <button class="num-key" data-key="3">3</button>
+              <button class="num-key" data-key="4">4</button>
+              <button class="num-key" data-key="5">5</button>
+              <button class="num-key" data-key="6">6</button>
+              <button class="num-key" data-key="7">7</button>
+              <button class="num-key" data-key="8">8</button>
+              <button class="num-key" data-key="9">9</button>
+              <button class="num-key key-clear" data-key="backspace">⌫</button>
+              <button class="num-key" data-key="0">0</button>
+              <button class="num-key key-ok" data-key="enter">✓ Cek</button>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- GAME 2: LABIRIN HITUNG -->
+      <section id="screen-maze" class="screen screen-game">
+        <div class="maze-layout">
+          <div class="maze-top-banner">
+            <div class="maze-question-box">
+              <span class="q-tag">SOAL LANGKAH INI</span>
+              <div class="q-text" id="maze-question">8 + 7 = ?</div>
+            </div>
+            <div class="maze-tip">
+              Sentuh bintang <strong>berkedip di sebelah astronot 👨‍🚀</strong> yang berisi jawaban benar!
+            </div>
+            <button id="btn-maze-new" class="btn-soft">🔄 Labirin Baru</button>
+          </div>
+          <div class="maze-board-wrap">
+            <div class="maze-grid" id="maze-grid"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- GAME 3: TIMBANGAN AJAIB -->
+      <section id="screen-balance" class="screen screen-game">
+        <div class="balance-layout">
+          <div class="balance-header">
+            <div class="instruction-pill" id="balance-status">
+              Pilih batu meteor angka yang tepat supaya timbangan angkasa seimbang!
+            </div>
+            <button id="btn-balance-new" class="btn-soft">🔄 Soal Baru</button>
+          </div>
+
+          <div class="balance-stage">
+            <svg id="balance-svg" viewBox="0 0 800 340" class="balance-svg" aria-label="Timbangan Gravitasi Angkasa">
+              <!-- Base & Pillar -->
+              <defs>
+                <linearGradient id="woodGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#FACC15" />
+                  <stop offset="100%" stop-color="#A16207" />
+                </linearGradient>
+                <linearGradient id="metalGrad" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#475569" />
+                  <stop offset="50%" stop-color="#CBD5E1" />
+                  <stop offset="100%" stop-color="#334155" />
+                </linearGradient>
+              </defs>
+              <!-- Decorative Space Stars & Planet -->
+              <circle cx="88" cy="48" r="3" fill="#FDE047" opacity="0.8" />
+              <circle cx="152" cy="78" r="2" fill="#FFFFFF" opacity="0.65" />
+              <circle cx="670" cy="52" r="2.5" fill="#FDE047" opacity="0.85" />
+              <circle cx="728" cy="96" r="2" fill="#FFFFFF" opacity="0.6" />
+              <circle cx="290" cy="44" r="2" fill="#38BDF8" opacity="0.7" />
+              <circle cx="535" cy="42" r="2.5" fill="#FDE047" opacity="0.7" />
+              <g opacity="0.45">
+                <circle cx="705" cy="58" r="22" fill="#7C3AED" />
+                <ellipse cx="705" cy="58" rx="36" ry="8" fill="none" stroke="#FACC15" stroke-width="3" transform="rotate(-18 705 58)" />
+              </g>
+              <text x="64" y="64" font-size="26" opacity="0.75">👨‍🚀</text>
+              <!-- Stand -->
+              <rect x="382" y="120" width="36" height="175" rx="10" fill="url(#metalGrad)" />
+              <path d="M295 295 Q400 265 505 295 L525 322 H275 Z" fill="url(#woodGrad)" />
+              <!-- Center indicator -->
+              <polygon points="400,72 388,108 412,108" fill="#FACC15" stroke="#FEF08A" stroke-width="3" />
+
+              <!-- Tilting Beam Group -->
+              <g id="balance-beam-group" style="transform-origin: 400px 125px; transition: transform 0.65s cubic-bezier(0.34, 1.56, 0.64, 1);">
+                <!-- Horizontal beam -->
+                <rect x="135" y="113" width="530" height="24" rx="12" fill="url(#woodGrad)" stroke="#713F12" stroke-width="3" />
+                <!-- Pivot bolt -->
+                <circle cx="400" cy="125" r="18" fill="#FEF08A" stroke="#A16207" stroke-width="5" />
+                <circle cx="400" cy="125" r="7" fill="#0F172A" />
+
+                <!-- Left Pan -->
+                <g id="balance-left-pan" style="transform-origin: 185px 125px; transition: transform 0.65s cubic-bezier(0.34, 1.56, 0.64, 1);">
+                  <line x1="185" y1="125" x2="120" y2="215" stroke="#CBD5E1" stroke-width="4" />
+                  <line x1="185" y1="125" x2="250" y2="215" stroke="#CBD5E1" stroke-width="4" />
+                  <path d="M90 215 H280 Q270 245 185 245 Q100 245 90 215 Z" fill="#FACC15" stroke="#A16207" stroke-width="3" />
+                  <rect x="98" y="148" width="174" height="66" rx="16" fill="#0F172A" stroke="#FACC15" stroke-width="4" />
+                  <text id="balance-left-text" x="185" y="191" text-anchor="middle" fill="#FDE047" font-size="34" font-weight="900">6 + ?</text>
+                </g>
+
+                <!-- Right Pan -->
+                <g id="balance-right-pan" style="transform-origin: 615px 125px; transition: transform 0.65s cubic-bezier(0.34, 1.56, 0.64, 1);">
+                  <line x1="615" y1="125" x2="550" y2="215" stroke="#CBD5E1" stroke-width="4" />
+                  <line x1="615" y1="125" x2="680" y2="215" stroke="#CBD5E1" stroke-width="4" />
+                  <path d="M520 215 H710 Q700 245 615 245 Q530 245 520 215 Z" fill="#FACC15" stroke="#A16207" stroke-width="3" />
+                  <rect x="528" y="148" width="174" height="66" rx="16" fill="#0F172A" stroke="#38BDF8" stroke-width="4" />
+                  <text id="balance-right-text" x="615" y="191" text-anchor="middle" fill="#7DD3FC" font-size="34" font-weight="900">14</text>
+                </g>
+              </g>
+            </svg>
+          </div>
+
+          <div class="balance-choices-wrap">
+            <div class="choices-label">☄️ Sentuh batu meteor angka untuk mengisi kotak <strong>?</strong> :</div>
+            <div class="balance-choices" id="balance-choices"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- GAME 4: LETUSKAN BALON -->
+      <section id="screen-balloon" class="screen screen-game">
+        <div class="balloon-layout">
+          <div class="balloon-top-bar">
+            <div class="balloon-question-pill">
+              <span class="q-tag">LETUSKAN JAWABAN DARI</span>
+              <span class="balloon-eq" id="balloon-question">9 + 6 = ?</span>
+            </div>
+            <div class="balloon-stats">
+              <div class="stat-chip stat-hearts" id="balloon-hearts">❤️❤️❤️</div>
+              <div class="stat-chip stat-progress" id="balloon-progress">Soal 1 / 10</div>
+              <div class="stat-chip stat-timer" id="balloon-timer">⏱ 90s</div>
+            </div>
+            <button id="btn-balloon-restart" class="btn-soft">🔄 Ulangi</button>
+          </div>
+          <div class="balloon-sky" id="balloon-sky">
+            <div class="space-planet planet-1" aria-hidden="true">🪐</div>
+            <div class="space-planet planet-2" aria-hidden="true">🌙</div>
+            <div class="space-planet planet-3" aria-hidden="true">👨‍🚀</div>
+            <div id="balloon-layer" class="balloon-layer"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- VICTORY / RESULT MODAL -->
+  <div id="result-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <div class="modal-stars" id="modal-stars">⭐⭐⭐</div>
+      <h2 id="modal-title">Hebat Sekali!</h2>
+      <p id="modal-message">Kamu berhasil menyelesaikan tantangan dengan luar biasa!</p>
+      <div class="modal-score-box" id="modal-score-box"></div>
+      <div class="modal-actions">
+        <button id="btn-modal-replay" class="btn-primary">🔄 Main Lagi (Soal Baru)</button>
+        <button id="btn-modal-home" class="btn-secondary">🏠 Pilih Game Lain</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SETTINGS MODAL -->
+  <div id="settings-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+    <div class="modal-card settings-card">
+      <div class="settings-header">
+        <h2 id="settings-title">⚙️ Pengaturan Sekolah</h2>
+        <button id="btn-settings-close" class="btn-close-x" aria-label="Tutup">✕</button>
+      </div>
+      <div class="settings-form">
+        <label class="field-group">
+          <span>Nama Sekolah (SD)</span>
+          <input type="text" id="input-school-name" placeholder="Contoh: SD Negeri 172/III Pesisir Bukit" maxlength="80" />
+        </label>
+      </div>
+      <div class="modal-actions settings-actions">
+        <button id="btn-settings-reset" class="btn-secondary">↩️ Reset Default</button>
+        <button id="btn-settings-save" class="btn-primary">💾 Simpan Perubahan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST FEEDBACK -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="sound.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
